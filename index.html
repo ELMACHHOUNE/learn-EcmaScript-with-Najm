@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta
+      name="description"
+      content="An interactive beginner workshop on ES6 array methods: find, forEach, filter, map and reduce, with runnable examples, exercises and a final lab."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='25' font-weight='bold' fill='white' text-anchor='middle'%3E%7B %7D%3C/text%3E%3C/svg%3E"
+    />
+    <title>ES6 Array Methods — Interactive Course</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              canvas: "#f6f7fb",
+              ink: "#0f172a",
+              muted: "#64748b",
+              line: "#e6e8f0",
+              brand: {
+                50: "#eef2ff",
+                100: "#e0e7ff",
+                500: "#6366f1",
+                600: "#4f46e5",
+                700: "#4338ca",
+              },
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+              mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+            },
+            boxShadow: {
+              card: "0 1px 2px rgba(16,24,40,.04), 0 12px 32px -20px rgba(16,24,40,.22)",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-canvas font-sans text-ink antialiased">
+    <!-- Mobile overlay -->
+    <div id="overlay" class="fixed inset-0 z-40 hidden bg-ink/40 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside
+      id="sidebar"
+      class="fixed inset-y-0 left-0 z-50 flex w-[304px] -translate-x-full flex-col overflow-y-auto border-r border-line bg-white transition-transform duration-300 ease-out lg:translate-x-0"
+    >
+      <div class="flex min-h-full flex-col px-5 py-5">
+        <div class="flex items-center justify-between">
+          <button type="button" data-jump="overview" class="flex items-center gap-3 text-left">
+            <span
+              class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 font-mono text-base font-bold text-white shadow-lg shadow-indigo-600/25"
+              >{ }</span
+            >
+            <span>
+              <span class="block text-[15px] font-extrabold tracking-tight">Array Methods</span>
+              <span class="block text-[11px] font-medium text-muted">ES6 · Beginner workshop</span>
+            </span>
+          </button>
+          <button
+            id="closeSidebar"
+            class="grid h-9 w-9 place-items-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-ink lg:hidden"
+            aria-label="Close menu"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-4 flex items-center gap-3 rounded-xl border border-line bg-slate-50/60 p-2.5">
+          <span
+            class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-[11px] font-bold text-white"
+            >ME</span
+          >
+          <div class="min-w-0">
+            <p class="truncate text-xs font-bold text-slate-700">Mohamed EL MACHHOUNE</p>
+            <p class="text-[11px] text-muted">JavaScript instructor</p>
+          </div>
+        </div>
+
+        <div class="mt-3 rounded-2xl border border-line bg-white p-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Your progress</span>
+            <span id="sidePct" class="font-mono text-xs font-bold text-brand-600">0%</span>
+          </div>
+          <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+            <div id="sideBar" class="h-full w-0 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-500"></div>
+          </div>
+          <p id="sideCount" class="mt-2 text-[11px] font-medium text-muted">0 of 8 lessons complete</p>
+        </div>
+
+        <nav class="mt-4 space-y-5">
+          <div>
+            <p class="px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Getting started</p>
+            <div class="mt-2 space-y-1">
+              <button class="nav-item active" data-lesson="overview">
+                <span class="nav-num">1</span>
+                <span class="min-w-0 flex-1">
+                  <span class="nav-title">Five ways to use an array</span>
+                  <span class="nav-sub">Arrays, arrows &amp; callbacks</span>
+                </span>
+                <svg class="nav-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">The five methods</p>
+            <div class="mt-2 space-y-1">
+              <button class="nav-item" data-lesson="find">
+                <span class="nav-num">2</span>
+                <span class="min-w-0 flex-1">
+                  <span class="nav-title">.find()</span>
+                  <span class="nav-sub">The first match</span>
+                </span>
+                <svg class="nav-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <button class="nav-item" data-lesson="forEach">
+                <span class="nav-num">3</span>
+                <span class="min-w-0 flex-1">
+                  <span class="nav-title">.forEach()</span>
+                  <span class="nav-sub">One action per item</span>
+                </span>
+                <svg class="nav-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <button class="nav-item" data-lesson="filter">
+                <span class="nav-num">4</span>
+                <span class="min-w-0 flex-1">
+                  <span class="nav-title">.filter()</span>
+                  <span class="nav-sub">Keep the matches</span>
+                </span>
+                <svg class="nav-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <button class="nav-item" data-lesson="map">
+                <span class="nav-num">5</span>
+                <span class="min-w-0 flex-1">
+                  <span class="nav-title">.map()</span>
+                  <span class="nav-sub">Transform every item</span>
+                </span>
+                <svg class="nav-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <button class="nav-item" data-lesson="reduce">
+                <span class="nav-num">6</span>
+                <span class="min-w-0 flex-1">
+                  <span class="nav-title">.reduce()</span>
+                  <span class="nav-sub">One combined result</span>
+                </span>
+                <svg class="nav-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Wrap-up</p>
+            <div class="mt-2 space-y-1">
+              <button class="nav-item" data-lesson="lab">
+                <span class="nav-num">7</span>
+                <span class="min-w-0 flex-1">
+                  <span class="nav-title">Final lab</span>
+                  <span class="nav-sub">A shopping cart in MAD</span>
+                </span>
+                <svg class="nav-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <button class="nav-item" data-lesson="cheatsheet">
+                <span class="nav-num">8</span>
+                <span class="min-w-0 flex-1">
+                  <span class="nav-title">Cheat sheet &amp; quiz</span>
+                  <span class="nav-sub">Pick the right method</span>
+                </span>
+                <svg class="nav-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <div class="mt-5 rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 to-violet-50 p-3.5">
+          <div class="flex items-center gap-2 text-indigo-700">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.674M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            <p class="text-[10px] font-bold uppercase tracking-wider">Pro tip</p>
+          </div>
+          <p class="mt-1.5 text-[11px] leading-5 text-indigo-900/70">
+            Click <span class="font-semibold">Run</span> on any example to see it execute, or open DevTools → Console and type along.
+          </p>
+        </div>
+
+        <div class="mt-auto pt-4">
+          <p class="text-[10px] font-medium text-slate-400">JavaScript / Beginner workshop · 2026</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="lg:pl-[304px]">
+      <header class="sticky top-0 z-30 border-b border-line/80 bg-white/80 backdrop-blur-md">
+        <div class="mx-auto flex h-16 max-w-[900px] items-center gap-4 px-5 sm:px-8">
+          <button
+            id="menuBtn"
+            class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-white text-slate-500 transition hover:text-ink lg:hidden"
+            aria-label="Open menu"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+          <div class="min-w-0 flex-1">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Array Methods · ES6</p>
+            <p id="topLesson" class="truncate text-sm font-bold text-ink">Five ways to use an array</p>
+          </div>
+          <div class="hidden items-center gap-3 sm:flex">
+            <div class="h-1.5 w-32 overflow-hidden rounded-full bg-slate-100">
+              <div id="topBar" class="h-full w-0 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-500"></div>
+            </div>
+            <span id="topPct" class="w-9 text-right font-mono text-[11px] font-bold text-muted">0%</span>
+          </div>
+        </div>
+        <div class="absolute inset-x-0 bottom-0 h-[3px] bg-slate-100 sm:hidden">
+          <div id="mobileBar" class="h-full w-0 bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-500"></div>
+        </div>
+      </header>
+
+      <div class="mx-auto max-w-[900px] px-5 py-9 sm:px-8 sm:py-12 lg:py-14">
+        <!-- ============================ OVERVIEW ============================ -->
+        <section class="lesson" data-lesson="overview">
+          <div class="lesson-head">
+            <p class="eyebrow text-indigo-600"><span class="eyebrow-line bg-indigo-500/50"></span>Getting started</p>
+            <h1 class="lesson-title">Five ways to use an array</h1>
+            <p class="lesson-lead">
+              Imagine you have four quiz scores out of 20. You want the first passing score, all passing scores, or the total.
+              Which method fits each question? In this workshop you'll meet the five array methods you'll reach for every day.
+            </p>
+          </div>
+
+          <div class="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <button class="method-tile" data-jump="find">
+              <span class="font-mono text-sm font-bold text-sky-600">.find()</span>
+              <span class="text-[11px] text-slate-500">The first match</span>
+            </button>
+            <button class="method-tile" data-jump="forEach">
+              <span class="font-mono text-sm font-bold text-amber-600">.forEach()</span>
+              <span class="text-[11px] text-slate-500">One action per item</span>
+            </button>
+            <button class="method-tile" data-jump="filter">
+              <span class="font-mono text-sm font-bold text-emerald-600">.filter()</span>
+              <span class="text-[11px] text-slate-500">Keep the matches</span>
+            </button>
+            <button class="method-tile" data-jump="map">
+              <span class="font-mono text-sm font-bold text-violet-600">.map()</span>
+              <span class="text-[11px] text-slate-500">Transform every item</span>
+            </button>
+            <button class="method-tile" data-jump="reduce">
+              <span class="font-mono text-sm font-bold text-rose-600">.reduce()</span>
+              <span class="text-[11px] text-slate-500">One combined result</span>
+            </button>
+            <div class="method-tile pointer-events-none justify-center border-dashed bg-slate-50/60">
+              <span class="text-[11px] font-semibold text-slate-400">5 methods · 10 exercises</span>
+            </div>
+          </div>
+
+          <div class="card mt-8">
+            <p class="card-kicker">Step 01</p>
+            <h2 class="card-title">Start with a list</h2>
+            <p class="card-text">
+              An array stores values in order. The first position, or <span class="ic">index</span>, is 0. Open your browser's
+              developer tools and select <span class="ic">Console</span>. Run the blocks on each page in order. Reload before
+              starting a new page to reset variables.
+            </p>
+            <div class="code-card" data-context="">
+              <div class="code-head">
+                <div class="flex items-center gap-1.5">
+                  <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+                  <span class="ml-3 font-mono text-[10px] text-slate-400">intro.js</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button class="code-btn run-btn">Run</button>
+                  <button class="code-btn copy-btn">Copy</button>
+                </div>
+              </div>
+              <pre class="code-pre"><code class="language-js">const scores = [8, 14, 10, 17];
+console.log(scores[0]);        // 8</code></pre>
+              <div class="code-output hidden"></div>
+            </div>
+            <div class="note note-sky mt-4">
+              <svg class="note-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <p><span class="font-semibold">Index 0 is the first item.</span> The last index is always <span class="ic">length - 1</span>, so this array runs from 0 to 3.</p>
+            </div>
+          </div>
+
+          <div class="card mt-4">
+            <p class="card-kicker">Step 02</p>
+            <h2 class="card-title">Read the arrow</h2>
+            <p class="card-text">
+              Both functions test one score. The arrow points to the expression whose value is returned. If you put braces
+              around the function body, write <span class="ic">return</span> explicitly.
+            </p>
+            <div class="code-card">
+              <div class="code-head">
+                <div class="flex items-center gap-1.5">
+                  <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+                  <span class="ml-3 font-mono text-[10px] text-slate-400">arrow.js</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button class="code-btn run-btn">Run</button>
+                  <button class="code-btn copy-btn">Copy</button>
+                </div>
+              </div>
+              <pre class="code-pre"><code class="language-js">function passes(score) {
+  return score >= 10;
+}
+const alsoPasses = score => score >= 10;
+console.log(passes(8), alsoPasses(10)); // false true</code></pre>
+              <div class="code-output hidden"></div>
+            </div>
+            <div class="note note-amber mt-4">
+              <svg class="note-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+              <p>With braces, an arrow function needs <span class="ic">return</span>. Without braces, the expression is returned automatically.</p>
+            </div>
+          </div>
+
+          <div class="card mt-4">
+            <p class="card-kicker">Step 03</p>
+            <h2 class="card-title">Pass the function to an array method</h2>
+            <p class="card-text">
+              A callback is a function you give to another function. Here, <span class="ic">filter</span> calls
+              <span class="ic">passes</span> for each score. Try predicting what changes if the pass mark becomes 15.
+            </p>
+            <div class="code-card" data-context="const scores = [8, 14, 10, 17]; const passes = score => score >= 10;">
+              <div class="code-head">
+                <div class="flex items-center gap-1.5">
+                  <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+                  <span class="ml-3 font-mono text-[10px] text-slate-400">callback.js</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button class="code-btn run-btn">Run</button>
+                  <button class="code-btn copy-btn">Copy</button>
+                </div>
+              </div>
+              <pre class="code-pre"><code class="language-js">console.log(scores.filter(passes));          // [14, 10, 17]</code></pre>
+              <div class="code-output hidden"></div>
+            </div>
+            <div class="note note-emerald mt-4">
+              <svg class="note-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <p><span class="font-semibold">Try it:</span> in the Console, change 10 to 15 in <span class="ic">passes</span>, then run the filter again. Which scores survive?</p>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/90 to-violet-50/70 p-5">
+            <div>
+              <p class="text-sm font-bold text-indigo-950">Ready to search a list?</p>
+              <p class="mt-0.5 text-xs text-indigo-900/60">Start with <span class="font-mono font-semibold">.find()</span> — two examples and two exercises.</p>
+            </div>
+            <button data-jump="find" class="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800 active:scale-[.98]">
+              Start the methods
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" /></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- ============================ FIND ============================ -->
+        <section class="lesson hidden" data-lesson="find">
+          <div class="lesson-head">
+            <p class="eyebrow text-sky-600"><span class="eyebrow-line bg-sky-500/50"></span>Method 01 · Searching</p>
+            <h1 class="lesson-title"><span class="font-mono text-sky-600">.find()</span> — Which score passes first?</h1>
+            <p class="lesson-lead">
+              <span class="ic">find</span> walks the array from left to right and returns the first item that passes your test.
+              As soon as it finds a match, the search stops.
+            </p>
+          </div>
+
+          <div class="card mt-8">
+            <p class="card-kicker">The idea</p>
+            <h2 class="card-title">The first match wins</h2>
+            <div class="code-card mt-4">
+              <div class="code-head">
+                <div class="flex items-center gap-1.5">
+                  <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+                  <span class="ml-3 font-mono text-[10px] text-slate-400">find.js</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button class="code-btn run-btn">Run</button>
+                  <button class="code-btn copy-btn">Copy</button>
+                </div>
+              </div>
+              <pre class="code-pre"><code class="language-js">const scores = [8, 14, 10, 17];
+const first = scores.find(score => score >= 10);
+console.log(first);
+// 14</code></pre>
+              <div class="code-output hidden"></div>
+            </div>
+            <p class="card-text">
+              8 fails. 14 passes, so the search stops. The later scores 10 and 17 also pass, but the result is the single
+              number <span class="ic">14</span>.
+            </p>
+            <div class="note note-sky mt-4">
+              <svg class="note-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <p>It searches in array order, so the first match may be different from the largest value.</p>
+            </div>
+          </div>
+
+          <div class="card mt-4">
+            <p class="card-kicker">Edge case</p>
+            <h2 class="card-title">What if nobody matches?</h2>
+            <div class="code-card mt-4" data-context="const scores = [8, 14, 10, 17];">
+              <div class="code-head">
+                <div class="flex items-center gap-1.5">
+                  <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+                  <span class="ml-3 font-mono text-[10px] text-slate-400">find-empty.js</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button class="code-btn run-btn">Run</button>
+                  <button class="code-btn copy-btn">Copy</button>
+                </div>
+              </div>
+              <pre class="code-pre"><code class="language-js">console.log(scores.find(score => score > 20));
+// undefined</code></pre>
+              <div class="code-output hidden"></div>
+            </div>
+            <p class="card-text">When nothing matches, <span class="ic">find</span> returns <span class="ic">undefined</span>.</p>
+          </div>
+
+          <div class="mt-10">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="your-turn"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>Your turn</span>
+              <span class="text-xs font-semibold text-slate-400">Practice · 2 exercises</span>
+            </div>
+            <div class="mt-4 space-y-3">
+              <div class="exercise">
+                <div class="flex gap-4">
+                  <span class="ex-num">1</span>
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-[15px] font-semibold leading-6">Find the first score below 10.</h3>
+                    <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Expected</span>
+                      <code class="pill">8</code>
+                    </div>
+                    <button class="solution-toggle"><span class="sol-label">Show solution</span><svg class="sol-chevron h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button>
+                    <div class="solution mt-3 hidden">
+                      <div class="code-card" data-context="const scores = [8, 14, 10, 17];">
+                        <div class="code-head code-head-sm">
+                          <span class="font-mono text-[10px] text-slate-400">solution.js</span>
+                          <div class="flex items-center gap-1"><button class="code-btn run-btn">Run</button><button class="code-btn copy-btn">Copy</button></div>
+                        </div>
+                        <pre class="code-pre code-pre-sm"><code class="language-js">scores.find(score => score &lt; 10);</code></pre>
+                        <div class="code-output hidden"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exercise">
+                <div class="flex gap-4">
+                  <span class="ex-num">2</span>
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-[15px] font-semibold leading-6">Find the first score greater than 15.</h3>
+                    <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Expected</span>
+                      <code class="pill">17</code>
+                    </div>
+                    <button class="solution-toggle"><span class="sol-label">Show solution</span><svg class="sol-chevron h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button>
+                    <div class="solution mt-3 hidden">
+                      <div class="code-card" data-context="const scores = [8, 14, 10, 17];">
+                        <div class="code-head code-head-sm">
+                          <span class="font-mono text-[10px] text-slate-400">solution.js</span>
+                          <div class="flex items-center gap-1"><button class="code-btn run-btn">Run</button><button class="code-btn copy-btn">Copy</button></div>
+                        </div>
+                        <pre class="code-pre code-pre-sm"><code class="language-js">scores.find(score => score > 15);</code></pre>
+                        <div class="code-output hidden"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ FOREACH ============================ -->
+        <section class="lesson hidden" data-lesson="forEach">
+          <div class="lesson-head">
+            <p class="eyebrow text-amber-600"><span class="eyebrow-line bg-amber-500/50"></span>Method 02 · Iterating</p>
+            <h1 class="lesson-title"><span class="font-mono text-amber-600">.forEach()</span> — How can we print each score?</h1>
+            <p class="lesson-lead">
+              <span class="ic">forEach</span> runs a function once for every item. It is for side effects like printing or
+              updating the page — not for building a new array.
+            </p>
+          </div>
+
+          <div class="card mt-8">
+            <p class="card-kicker">The idea</p>
+            <h2 class="card-title">One run per score</h2>
+            <div class="code-card mt-4">
+              <div class="code-head">
+                <div class="flex items-center gap-1.5">
+                  <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+                  <span class="ml-3 font-mono text-[10px] text-slate-400">forEach.js</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button class="code-btn run-btn">Run</button>
+                  <button class="code-btn copy-btn">Copy</button>
+                </div>
+              </div>
+              <pre class="code-pre"><code class="language-js">const scores = [8, 14, 10, 17];
+scores.forEach(score => console.log(score));
+// 8, 14, 10, 17</code></pre>
+              <div class="code-output hidden"></div>
+            </div>
+            <p class="card-text">
+              The callback runs once per score. <span class="ic">console.log</span> prints four separate lines. The method
+              itself returns <span class="ic">undefined</span>.
+            </p>
+            <div class="note note-amber mt-4">
+              <svg class="note-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+              <p><span class="ic">forEach</span> always returns <span class="ic">undefined</span>. If you need a new array, use <span class="ic">map</span> or <span class="ic">filter</span>.</p>
+            </div>
+          </div>
+
+          <div class="card mt-4">
+            <p class="card-kicker">Second parameter</p>
+            <h2 class="card-title">Add a student number</h2>
+            <div class="code-card mt-4" data-context="const scores = [8, 14, 10, 17];">
+              <div class="code-head">
+                <div class="flex items-center gap-1.5">
+                  <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+                  <span class="ml-3 font-mono text-[10px] text-slate-400">index.js</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button class="code-btn run-btn">Run</button>
+                  <button class="code-btn copy-btn">Copy</button>
+                </div>
+              </div>
+              <pre class="code-pre"><code class="language-js">scores.forEach((score, index) => {
+  console.log(index + 1, score);
+});
+// 1 8     /        2 14      /    3 10        /   4 17</code></pre>
+              <div class="code-output hidden"></div>
+            </div>
+            <p class="card-text">
+              The second callback parameter is the index. Adding 1 gives each student a number starting at 1. The slashes in
+              the comment separate console lines.
+            </p>
+          </div>
+
+          <div class="mt-10">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="your-turn"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>Your turn</span>
+              <span class="text-xs font-semibold text-slate-400">Practice · 2 exercises</span>
+            </div>
+            <div class="mt-4 space-y-3">
+              <div class="exercise">
+                <div class="flex gap-4">
+                  <span class="ex-num">3</span>
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-[15px] font-semibold leading-6">Print twice each score on a separate line.</h3>
+                    <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Expected</span>
+                      <code class="pill">16, 28, 20, 34</code>
+                    </div>
+                    <button class="solution-toggle"><span class="sol-label">Show solution</span><svg class="sol-chevron h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button>
+                    <div class="solution mt-3 hidden">
+                      <div class="code-card" data-context="const scores = [8, 14, 10, 17];">
+                        <div class="code-head code-head-sm">
+                          <span class="font-mono text-[10px] text-slate-400">solution.js</span>
+                          <div class="flex items-center gap-1"><button class="code-btn run-btn">Run</button><button class="code-btn copy-btn">Copy</button></div>
+                        </div>
+                        <pre class="code-pre code-pre-sm"><code class="language-js">scores.forEach(score => console.log(score * 2));</code></pre>
+                        <div class="code-output hidden"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exercise">
+                <div class="flex gap-4">
+                  <span class="ex-num">4</span>
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-[15px] font-semibold leading-6">Print only scores below 12. Use an <span class="ic">if</span> inside <span class="ic">forEach</span>.</h3>
+                    <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Expected</span>
+                      <code class="pill">8, 10</code>
+                    </div>
+                    <button class="solution-toggle"><span class="sol-label">Show solution</span><svg class="sol-chevron h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button>
+                    <div class="solution mt-3 hidden">
+                      <div class="code-card" data-context="const scores = [8, 14, 10, 17];">
+                        <div class="code-head code-head-sm">
+                          <span class="font-mono text-[10px] text-slate-400">solution.js</span>
+                          <div class="flex items-center gap-1"><button class="code-btn run-btn">Run</button><button class="code-btn copy-btn">Copy</button></div>
+                        </div>
+                        <pre class="code-pre code-pre-sm"><code class="language-js">scores.forEach(score => {
+  if (score &lt; 12) console.log(score);
+});</code></pre>
+                        <div class="code-output hidden"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ FILTER ============================ -->
+        <section class="lesson hidden" data-lesson="filter">
+          <div class="lesson-head">
+            <p class="eyebrow text-emerald-600"><span class="eyebrow-line bg-emerald-500/50"></span>Method 03 · Selecting</p>
+            <h1 class="lesson-title"><span class="font-mono text-emerald-600">.filter()</span> — Which scores pass?</h1>
+            <p class="lesson-lead">
+              <span class="ic">filter</span> builds a new array containing only the items that pass your test. The original
+              array is left untouched.
+            </p>
+          </div>
+
+          <div class="card mt-8">
+            <p class="card-kicker">The idea</p>
+            <h2 class="card-title">Keep every match</h2>
+            <div class="code-card mt-4">
+              <div class="code-head">
+                <div class="flex items-center gap-1.5">
+                  <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+                  <span class="ml-3 font-mono text-[10px] text-slate-400">filter.js</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button class="code-btn run-btn">Run</button>
+                  <button class="code-btn copy-btn">Copy</button>
+                </div>
+              </div>
+              <pre class="code-pre"><code class="language-js">const scores = [8, 14, 10, 17];
+const passing = scores.filter(score => score >= 10);
+console.log(passing);
+// [14, 10, 17]</code></pre>
+              <div class="code-output hidden"></div>
+            </div>
+            <p class="card-text">
+              8 fails the test. The other three scores pass, including 10 because the condition uses
+              <span class="ic">&gt;=</span>. Each matching score goes into a new array.
+            </p>
+            <div class="note note-emerald mt-4">
+              <svg class="note-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <p><span class="font-semibold">Compare:</span> with no matches, <span class="ic">filter</span> returns <span class="ic">[]</span> while <span class="ic">find</span> returns <span class="ic">undefined</span>.</p>
+            </div>
+          </div>
+
+          <div class="card mt-4">
+            <p class="card-kicker">Edge case</p>
+            <h2 class="card-title">What if nobody passes?</h2>
+            <div class="code-card mt-4" data-context="const scores = [8, 14, 10, 17];">
+              <div class="code-head">
+                <div class="flex items-center gap-1.5">
+                  <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+                  <span class="ml-3 font-mono text-[10px] text-slate-400">filter-empty.js</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button class="code-btn run-btn">Run</button>
+                  <button class="code-btn copy-btn">Copy</button>
+                </div>
+              </div>
+              <pre class="code-pre"><code class="language-js">console.log(scores.filter(score => score > 20));
+// []</code></pre>
+              <div class="code-output hidden"></div>
+            </div>
+            <p class="card-text">An empty array means no scores passed the test.</p>
+          </div>
+
+          <div class="mt-10">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="your-turn"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>Your turn</span>
+              <span class="text-xs font-semibold text-slate-400">Practice · 2 exercises</span>
+            </div>
+            <div class="mt-4 space-y-3">
+              <div class="exercise">
+                <div class="flex gap-4">
+                  <span class="ex-num">5</span>
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-[15px] font-semibold leading-6">Keep every score strictly below 14.</h3>
+                    <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Expected</span>
+                      <code class="pill">[8, 10]</code>
+                    </div>
+                    <button class="solution-toggle"><span class="sol-label">Show solution</span><svg class="sol-chevron h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button>
+                    <div class="solution mt-3 hidden">
+                      <div class="code-card" data-context="const scores = [8, 14, 10, 17];">
+                        <div class="code-head code-head-sm">
+                          <span class="font-mono text-[10px] text-slate-400">solution.js</span>
+                          <div class="flex items-center gap-1"><button class="code-btn run-btn">Run</button><button class="code-btn copy-btn">Copy</button></div>
+                        </div>
+                        <pre class="code-pre code-pre-sm"><code class="language-js">scores.filter(score => score &lt; 14);</code></pre>
+                        <div class="code-output hidden"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exercise">
+                <div class="flex gap-4">
+                  <span class="ex-num">6</span>
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-[15px] font-semibold leading-6">Keep only even scores. The test <span class="ic">s % 2 === 0</span> checks for zero remainder.</h3>
+                    <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Expected</span>
+                      <code class="pill">[8, 14, 10]</code>
+                    </div>
+                    <button class="solution-toggle"><span class="sol-label">Show solution</span><svg class="sol-chevron h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button>
+                    <div class="solution mt-3 hidden">
+                      <div class="code-card" data-context="const scores = [8, 14, 10, 17];">
+                        <div class="code-head code-head-sm">
+                          <span class="font-mono text-[10px] text-slate-400">solution.js</span>
+                          <div class="flex items-center gap-1"><button class="code-btn run-btn">Run</button><button class="code-btn copy-btn">Copy</button></div>
+                        </div>
+                        <pre class="code-pre code-pre-sm"><code class="language-js">scores.filter(score => score % 2 === 0);</code></pre>
+                        <div class="code-output hidden"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ MAP ============================ -->
+        <section class="lesson hidden" data-lesson="map">
+          <div class="lesson-head">
+            <p class="eyebrow text-violet-600"><span class="eyebrow-line bg-violet-500/50"></span>Method 04 · Transforming</p>
+            <h1 class="lesson-title"><span class="font-mono text-violet-600">.map()</span> — What if everyone earns a bonus?</h1>
+            <p class="lesson-lead">
+              <span class="ic">map</span> transforms every item and returns a new array of the same length. One original value
+              in, one new value out.
+            </p>
+          </div>
+
+          <div class="card mt-8">
+            <p class="card-kicker">The idea</p>
+            <h2 class="card-title">One result per score</h2>
+            <div class="code-card mt-4">
+              <div class="code-head">
+                <div class="flex items-center gap-1.5">
+                  <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+                  <span class="ml-3 font-mono text-[10px] text-slate-400">map.js</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button class="code-btn run-btn">Run</button>
+                  <button class="code-btn copy-btn">Copy</button>
+                </div>
+              </div>
+              <pre class="code-pre"><code class="language-js">const scores = [8, 14, 10, 17];
+const updated = scores.map(score => score + 1);
+console.log(updated);
+// [9, 15, 11, 18]</code></pre>
+              <div class="code-output hidden"></div>
+            </div>
+            <p class="card-text">
+              8 becomes 9, 14 becomes 15, and so on. Each original score produces one value in the new array. The
+              <span class="ic">scores</span> array still contains <span class="ic">[8, 14, 10, 17]</span>.
+            </p>
+            <div class="note note-violet mt-4">
+              <svg class="note-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <p><span class="ic">map</span> never changes the original array — it returns a brand-new one.</p>
+            </div>
+          </div>
+
+          <div class="card mt-4">
+            <p class="card-kicker">Predict the result</p>
+            <h2 class="card-title">A comparison produces Booleans</h2>
+            <div class="code-card mt-4" data-context="const scores = [8, 14, 10, 17];">
+              <div class="code-head">
+                <div class="flex items-center gap-1.5">
+                  <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+                  <span class="ml-3 font-mono text-[10px] text-slate-400">map-boolean.js</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button class="code-btn run-btn">Run</button>
+                  <button class="code-btn copy-btn">Copy</button>
+                </div>
+              </div>
+              <pre class="code-pre"><code class="language-js">console.log(scores.map(score => score >= 10));
+// [false, true, true, true]</code></pre>
+              <div class="code-output hidden"></div>
+            </div>
+            <p class="card-text">
+              <span class="ic">map</span> saves each <span class="ic">true</span> or <span class="ic">false</span>. Use
+              <span class="ic">filter</span> when you want to keep only the scores that pass.
+            </p>
+          </div>
+
+          <div class="mt-10">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="your-turn"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>Your turn</span>
+              <span class="text-xs font-semibold text-slate-400">Practice · 2 exercises</span>
+            </div>
+            <div class="mt-4 space-y-3">
+              <div class="exercise">
+                <div class="flex gap-4">
+                  <span class="ex-num">7</span>
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-[15px] font-semibold leading-6">Convert each score out of 20 to a percentage by multiplying it by 5.</h3>
+                    <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Expected</span>
+                      <code class="pill">[40, 70, 50, 85]</code>
+                    </div>
+                    <button class="solution-toggle"><span class="sol-label">Show solution</span><svg class="sol-chevron h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button>
+                    <div class="solution mt-3 hidden">
+                      <div class="code-card" data-context="const scores = [8, 14, 10, 17];">
+                        <div class="code-head code-head-sm">
+                          <span class="font-mono text-[10px] text-slate-400">solution.js</span>
+                          <div class="flex items-center gap-1"><button class="code-btn run-btn">Run</button><button class="code-btn copy-btn">Copy</button></div>
+                        </div>
+                        <pre class="code-pre code-pre-sm"><code class="language-js">scores.map(score => score * 5);</code></pre>
+                        <div class="code-output hidden"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exercise">
+                <div class="flex gap-4">
+                  <span class="ex-num">8</span>
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-[15px] font-semibold leading-6">Make a label for each score by adding the string <span class="ic">"/20"</span> to it.</h3>
+                    <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Expected</span>
+                      <code class="pill">["8/20", "14/20", "10/20", "17/20"]</code>
+                    </div>
+                    <button class="solution-toggle"><span class="sol-label">Show solution</span><svg class="sol-chevron h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button>
+                    <div class="solution mt-3 hidden">
+                      <div class="code-card" data-context="const scores = [8, 14, 10, 17];">
+                        <div class="code-head code-head-sm">
+                          <span class="font-mono text-[10px] text-slate-400">solution.js</span>
+                          <div class="flex items-center gap-1"><button class="code-btn run-btn">Run</button><button class="code-btn copy-btn">Copy</button></div>
+                        </div>
+                        <pre class="code-pre code-pre-sm"><code class="language-js">scores.map(score => score + "/20");</code></pre>
+                        <div class="code-output hidden"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ REDUCE ============================ -->
+        <section class="lesson hidden" data-lesson="reduce">
+          <div class="lesson-head">
+            <p class="eyebrow text-rose-600"><span class="eyebrow-line bg-rose-500/50"></span>Method 05 · Combining</p>
+            <h1 class="lesson-title"><span class="font-mono text-rose-600">.reduce()</span> — What is the total score?</h1>
+            <p class="lesson-lead">
+              <span class="ic">reduce</span> boils an array down to a single value — a total, an average, a product. You give
+              it a starting point and a function that combines the accumulator with each item.
+            </p>
+          </div>
+
+          <div class="card mt-8">
+            <p class="card-kicker">The idea</p>
+            <h2 class="card-title">The accumulator holds the running total</h2>
+            <div class="code-card mt-4">
+              <div class="code-head">
+                <div class="flex items-center gap-1.5">
+                  <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+                  <span class="ml-3 font-mono text-[10px] text-slate-400">reduce.js</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button class="code-btn run-btn">Run</button>
+                  <button class="code-btn copy-btn">Copy</button>
+                </div>
+              </div>
+              <pre class="code-pre"><code class="language-js">const scores = [8, 14, 10, 17];
+const total = scores.reduce((sum, score) => sum + score, 0);
+console.log(total);
+// 49</code></pre>
+              <div class="code-output hidden"></div>
+            </div>
+            <p class="card-text">
+              The last argument, <span class="ic">0</span>, is the starting value. The accumulator,
+              <span class="ic">sum</span>, holds the running total. Each return value becomes <span class="ic">sum</span> on
+              the next step.
+            </p>
+            <div class="note note-rose mt-4">
+              <svg class="note-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+              <p>On an empty array, this sum starts and ends at 0. Check the length before dividing to avoid <span class="ic">NaN</span>.</p>
+            </div>
+          </div>
+
+          <div class="card mt-4">
+            <p class="card-kicker">Trace it</p>
+            <h2 class="card-title">Follow the running total</h2>
+            <div class="code-card mt-4" data-context="const scores = [8, 14, 10, 17]; const total = scores.reduce((sum, score) => sum + score, 0);">
+              <div class="code-head">
+                <div class="flex items-center gap-1.5">
+                  <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+                  <span class="ml-3 font-mono text-[10px] text-slate-400">average.js</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button class="code-btn run-btn">Run</button>
+                  <button class="code-btn copy-btn">Copy</button>
+                </div>
+              </div>
+              <pre class="code-pre"><code class="language-js">// 0 + 8 = 8         then   8 + 14 = 22
+// 22 + 10 = 32      then   32 + 17 = 49
+console.log(total / scores.length);
+// 12.25</code></pre>
+              <div class="code-output hidden"></div>
+            </div>
+            <p class="card-text">
+              The average is the total divided by the number of scores. With an empty array, the sum starts and ends at 0.
+            </p>
+          </div>
+
+          <div class="mt-10">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="your-turn"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>Your turn</span>
+              <span class="text-xs font-semibold text-slate-400">Practice · 2 exercises</span>
+            </div>
+            <div class="mt-4 space-y-3">
+              <div class="exercise">
+                <div class="flex gap-4">
+                  <span class="ex-num">9</span>
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-[15px] font-semibold leading-6">Add up the prices in <span class="ic">[25, 10, 15]</span>. Start at 0.</h3>
+                    <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Expected</span>
+                      <code class="pill">50</code>
+                    </div>
+                    <button class="solution-toggle"><span class="sol-label">Show solution</span><svg class="sol-chevron h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button>
+                    <div class="solution mt-3 hidden">
+                      <div class="code-card">
+                        <div class="code-head code-head-sm">
+                          <span class="font-mono text-[10px] text-slate-400">solution.js</span>
+                          <div class="flex items-center gap-1"><button class="code-btn run-btn">Run</button><button class="code-btn copy-btn">Copy</button></div>
+                        </div>
+                        <pre class="code-pre code-pre-sm"><code class="language-js">[25, 10, 15].reduce((sum, price) => sum + price, 0);</code></pre>
+                        <div class="code-output hidden"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exercise">
+                <div class="flex gap-4">
+                  <span class="ex-num">10</span>
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-[15px] font-semibold leading-6">Multiply the numbers in <span class="ic">[2, 3, 4]</span>. What starting value keeps the product from becoming zero?</h3>
+                    <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Expected</span>
+                      <code class="pill">24</code>
+                    </div>
+                    <button class="solution-toggle"><span class="sol-label">Show solution</span><svg class="sol-chevron h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button>
+                    <div class="solution mt-3 hidden">
+                      <div class="code-card">
+                        <div class="code-head code-head-sm">
+                          <span class="font-mono text-[10px] text-slate-400">solution.js</span>
+                          <div class="flex items-center gap-1"><button class="code-btn run-btn">Run</button><button class="code-btn copy-btn">Copy</button></div>
+                        </div>
+                        <pre class="code-pre code-pre-sm"><code class="language-js">[2, 3, 4].reduce((product, n) => product * n, 1);</code></pre>
+                        <div class="code-output hidden"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ LAB ============================ -->
+        <section class="lesson hidden" data-lesson="lab">
+          <div class="lesson-head">
+            <p class="eyebrow text-indigo-600"><span class="eyebrow-line bg-indigo-500/50"></span>Final lab · All five methods</p>
+            <h1 class="lesson-title">A shopping cart in MAD</h1>
+            <p class="lesson-lead">
+              A customer has four items in their cart. Each number represents one price in Moroccan dirhams. Use the original
+              prices for tasks 1 to 4.
+            </p>
+          </div>
+
+          <div class="code-card mt-8">
+            <div class="code-head">
+              <div class="flex items-center gap-1.5">
+                <span class="dot bg-[#ff5f57]"></span><span class="dot bg-[#febc2e]"></span><span class="dot bg-[#28c840]"></span>
+                <span class="ml-3 font-mono text-[10px] text-slate-400">cart.js</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button class="code-btn run-btn">Run</button>
+                <button class="code-btn copy-btn">Copy</button>
+              </div>
+            </div>
+            <pre class="code-pre"><code class="language-js">const prices = [30, 120, 50, 80];</code></pre>
+            <div class="code-output hidden"></div>
+          </div>
+
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <div class="task-card">
+              <div class="flex items-start gap-2.5">
+                <span class="task-num">1</span>
+                <div>
+                  <p class="text-[13px] font-semibold leading-5 text-slate-700">Print every price followed by " MAD".</p>
+                  <p class="mt-1.5 font-mono text-[11px] leading-5 text-slate-500">30 MAD, 120 MAD, 50 MAD, 80 MAD on separate lines</p>
+                </div>
+              </div>
+            </div>
+            <div class="task-card">
+              <div class="flex items-start gap-2.5">
+                <span class="task-num">2</span>
+                <div>
+                  <p class="text-[13px] font-semibold leading-5 text-slate-700">Find the first price of at least 50 MAD.</p>
+                  <p class="mt-1.5 font-mono text-[11px] leading-5 text-slate-500">120</p>
+                </div>
+              </div>
+            </div>
+            <div class="task-card">
+              <div class="flex items-start gap-2.5">
+                <span class="task-num">3</span>
+                <div>
+                  <p class="text-[13px] font-semibold leading-5 text-slate-700">Keep all prices of at least 50 MAD in an array called <span class="ic">eligible</span>.</p>
+                  <p class="mt-1.5 font-mono text-[11px] leading-5 text-slate-500">[120, 50, 80]</p>
+                </div>
+              </div>
+            </div>
+            <div class="task-card">
+              <div class="flex items-start gap-2.5">
+                <span class="task-num">4</span>
+                <div>
+                  <p class="text-[13px] font-semibold leading-5 text-slate-700">Calculate the original total.</p>
+                  <p class="mt-1.5 font-mono text-[11px] leading-5 text-slate-500">280</p>
+                </div>
+              </div>
+            </div>
+            <div class="task-card">
+              <div class="flex items-start gap-2.5">
+                <span class="task-num">5</span>
+                <div>
+                  <p class="text-[13px] font-semibold leading-5 text-slate-700">Take 10 MAD off each eligible price. Save the new prices.</p>
+                  <p class="mt-1.5 font-mono text-[11px] leading-5 text-slate-500">[110, 40, 70]</p>
+                </div>
+              </div>
+            </div>
+            <div class="task-card">
+              <div class="flex items-start gap-2.5">
+                <span class="task-num">6</span>
+                <div>
+                  <p class="text-[13px] font-semibold leading-5 text-slate-700">Add up only the discounted items from step 5.</p>
+                  <p class="mt-1.5 font-mono text-[11px] leading-5 text-slate-500">220</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+            <div class="border-b border-line bg-gradient-to-r from-indigo-50/80 to-violet-50/60 p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-indigo-500">Live lab</p>
+                  <h2 class="mt-1 text-lg font-bold tracking-tight">Run the shopping cart yourself</h2>
+                </div>
+                <span class="rounded-full bg-white px-2.5 py-1 font-mono text-[10px] font-semibold text-indigo-600 ring-1 ring-inset ring-indigo-100">MAD</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-600">Edit the prices, then run the six tasks from the lab.</p>
+            </div>
+            <div class="p-5 sm:p-6">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400" for="labPrices">Prices</label>
+              <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+                <input
+                  id="labPrices"
+                  value="30, 120, 50, 80"
+                  spellcheck="false"
+                  class="w-full rounded-xl border border-line bg-slate-50 px-4 py-2.5 font-mono text-sm text-ink outline-none transition focus:border-indigo-300 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                />
+                <button id="runLab" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 active:scale-[.98]">
+                  <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.34-5.89a1.5 1.5 0 000-2.54L6.3 2.84z" /></svg>
+                  Run lab
+                </button>
+              </div>
+              <div id="labResults" class="mt-5 grid items-start gap-2.5 sm:grid-cols-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ CHEAT SHEET ============================ -->
+        <section class="lesson hidden" data-lesson="cheatsheet">
+          <div class="lesson-head">
+            <p class="eyebrow text-indigo-600"><span class="eyebrow-line bg-indigo-500/50"></span>Wrap-up · Reference</p>
+            <h1 class="lesson-title">Which method should I choose?</h1>
+            <p class="lesson-lead">
+              One table to remember them all, plus a quick quiz to check your instincts before you close the laptop.
+            </p>
+          </div>
+
+          <div class="mt-8 overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+            <div class="divide-y divide-line md:hidden">
+              <div class="flex items-start gap-4 p-4">
+                <span class="w-[92px] shrink-0 font-mono text-[13px] font-bold text-sky-600">.find()</span>
+                <div class="min-w-0 space-y-1">
+                  <p class="text-xs font-semibold leading-5 text-slate-700">First match or <span class="ic">undefined</span></p>
+                  <p class="text-[11px] leading-5 text-slate-500">The first item that passes a test</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 p-4">
+                <span class="w-[92px] shrink-0 font-mono text-[13px] font-bold text-amber-600">.forEach()</span>
+                <div class="min-w-0 space-y-1">
+                  <p class="text-xs font-semibold leading-5 text-slate-700"><span class="ic">undefined</span></p>
+                  <p class="text-[11px] leading-5 text-slate-500">Run an action for each item</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 p-4">
+                <span class="w-[92px] shrink-0 font-mono text-[13px] font-bold text-emerald-600">.filter()</span>
+                <div class="min-w-0 space-y-1">
+                  <p class="text-xs font-semibold leading-5 text-slate-700">New array of all matches</p>
+                  <p class="text-[11px] leading-5 text-slate-500">Keep every item that matches</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 p-4">
+                <span class="w-[92px] shrink-0 font-mono text-[13px] font-bold text-violet-600">.map()</span>
+                <div class="min-w-0 space-y-1">
+                  <p class="text-xs font-semibold leading-5 text-slate-700">New array, one result per item</p>
+                  <p class="text-[11px] leading-5 text-slate-500">Transform every item</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 p-4">
+                <span class="w-[92px] shrink-0 font-mono text-[13px] font-bold text-rose-600">.reduce()</span>
+                <div class="min-w-0 space-y-1">
+                  <p class="text-xs font-semibold leading-5 text-slate-700">One combined result</p>
+                  <p class="text-[11px] leading-5 text-slate-500">Build a total, average or product</p>
+                </div>
+              </div>
+            </div>
+            <div class="hidden overflow-x-auto md:block">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50/80 text-[10px] uppercase tracking-[0.12em] text-slate-500">
+                  <tr>
+                    <th class="px-4 py-3 font-bold">Method</th>
+                    <th class="px-4 py-3 font-bold">Returns</th>
+                    <th class="px-4 py-3 font-bold">Use it when</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-line">
+                  <tr class="transition hover:bg-slate-50/60">
+                    <td class="whitespace-nowrap px-4 py-3.5"><span class="font-mono text-[13px] font-bold text-sky-600">.find()</span></td>
+                    <td class="px-4 py-3.5 text-slate-600">First match or <span class="ic">undefined</span></td>
+                    <td class="px-4 py-3.5 text-slate-600">You need the first item that passes a test</td>
+                  </tr>
+                  <tr class="transition hover:bg-slate-50/60">
+                    <td class="whitespace-nowrap px-4 py-3.5"><span class="font-mono text-[13px] font-bold text-amber-600">.forEach()</span></td>
+                    <td class="px-4 py-3.5 text-slate-600"><span class="ic">undefined</span></td>
+                    <td class="px-4 py-3.5 text-slate-600">You want to run an action for each item</td>
+                  </tr>
+                  <tr class="transition hover:bg-slate-50/60">
+                    <td class="whitespace-nowrap px-4 py-3.5"><span class="font-mono text-[13px] font-bold text-emerald-600">.filter()</span></td>
+                    <td class="px-4 py-3.5 text-slate-600">New array of all matching items</td>
+                    <td class="px-4 py-3.5 text-slate-600">You need to keep every item that matches</td>
+                  </tr>
+                  <tr class="transition hover:bg-slate-50/60">
+                    <td class="whitespace-nowrap px-4 py-3.5"><span class="font-mono text-[13px] font-bold text-violet-600">.map()</span></td>
+                    <td class="px-4 py-3.5 text-slate-600">New array with one result per item</td>
+                    <td class="px-4 py-3.5 text-slate-600">You need to transform every item</td>
+                  </tr>
+                  <tr class="transition hover:bg-slate-50/60">
+                    <td class="whitespace-nowrap px-4 py-3.5"><span class="font-mono text-[13px] font-bold text-rose-600">.reduce()</span></td>
+                    <td class="px-4 py-3.5 text-slate-600">One combined result</td>
+                    <td class="px-4 py-3.5 text-slate-600">You need a total, average or product</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-line bg-white p-5 shadow-card sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="card-kicker">Quick quiz</p>
+                <h2 class="mt-1 text-lg font-bold tracking-tight">Pick the right method</h2>
+              </div>
+              <span id="quizScore" class="rounded-full bg-slate-100 px-3 py-1 font-mono text-[11px] font-bold text-slate-600">0 / 5 correct</span>
+            </div>
+            <div id="quizList" class="mt-5 space-y-3"></div>
+            <div class="mt-4 flex justify-end">
+              <button id="quizReset" class="text-xs font-semibold text-brand-600 transition hover:text-brand-700">Reset quiz</button>
+            </div>
+          </div>
+
+          <div class="mt-8 overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-indigo-700 p-7 text-white shadow-xl shadow-indigo-600/20">
+            <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-indigo-200">Course complete</p>
+            <h2 class="mt-2 text-2xl font-extrabold tracking-tight">You now know the five core array methods.</h2>
+            <p class="mt-2 max-w-lg text-sm leading-6 text-indigo-100">
+              Search with find, loop with forEach, select with filter, transform with map and combine with reduce. Revisit any
+              lesson from the sidebar whenever you need a refresher.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] font-semibold text-indigo-50 ring-1 ring-inset ring-white/20">.find()</span>
+              <span class="rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] font-semibold text-indigo-50 ring-1 ring-inset ring-white/20">.forEach()</span>
+              <span class="rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] font-semibold text-indigo-50 ring-1 ring-inset ring-white/20">.filter()</span>
+              <span class="rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] font-semibold text-indigo-50 ring-1 ring-inset ring-white/20">.map()</span>
+              <span class="rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] font-semibold text-indigo-50 ring-1 ring-inset ring-white/20">.reduce()</span>
+            </div>
+            <button id="resetProgress" class="mt-6 rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white/20">
+              Reset course progress
+            </button>
+          </div>
+        </section>
+
+        <!-- Lesson footer -->
+        <div class="mt-14 flex items-center justify-between gap-3 border-t border-line pt-6 pb-10">
+          <button id="prevBtn" class="btn-nav">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6" /></svg>
+            <span id="prevLabel" class="hidden max-w-[140px] truncate sm:inline">Previous</span>
+          </button>
+          <button id="completeBtn" class="btn-complete">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+            <span id="completeLabel">Mark as complete</span>
+          </button>
+          <button id="nextBtn" class="btn-nav">
+            <span id="nextLabel" class="hidden max-w-[140px] truncate sm:inline">Next</span>
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" /></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+      <svg class="h-4 w-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+      <span id="toastText">Lesson complete</span>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
