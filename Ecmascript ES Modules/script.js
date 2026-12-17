@@ -1,6 +1,6 @@
 import courseConfig from "./config.js";
-import { students } from "./data.js";
-import getPassedStudents from "./data.js";
+import { students} from "./data.js";
+import S from "./data.js";
 
 const passed = getPassedStudents(students, courseConfig.passingScore);
 
